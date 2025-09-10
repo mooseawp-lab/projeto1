@@ -1,0 +1,297 @@
+/* Estilos gerais */
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-background-color: linear-gradient(to bottom, #E3F2FD, #BBDEFB);
+}
+
+/* Header */
+.header {
+    -fx-background-color: #1976D2;
+    -fx-background-radius: 0 0 15 15;
+}
+
+.date-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.greeting-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #E3F2FD;
+}
+
+/* Área de progresso */
+.progress-area {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);
+    -fx-margin: 20;
+}
+
+.progress-text {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1976D2;
+}
+
+.percentage-text {
+    -fx-font-size: 16px;
+    -fx-text-fill: #666;
+}
+
+/* Barra de progresso customizada */
+.water-progress {
+    -fx-accent: #2196F3;
+}
+
+.water-progress .bar {
+    -fx-background-color: linear-gradient(to right, #81D4FA, #2196F3);
+    -fx-background-radius: 10;
+}
+
+.water-progress .track {
+    -fx-background-color: #E1F5FE;
+    -fx-background-radius: 10;
+}
+
+/* Copo d'água visual */
+.water-glass {
+    -fx-border-color: #2196F3;
+    -fx-border-width: 3;
+    -fx-border-radius: 0 0 10 10;
+    -fx-background-color: #F8F9FA;
+    -fx-background-radius: 0 0 10 10;
+}
+
+.water-level {
+    -fx-background-color: linear-gradient(to top, #2196F3, #81D4FA);
+    -fx-background-radius: 0 0 7 7;
+    -fx-opacity: 0.8;
+}
+
+/* Área de botões */
+.buttons-area {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);
+    -fx-margin: 0 20 20 20;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+}
+
+/* Botões de água */
+.water-button {
+    -fx-background-color: linear-gradient(to bottom, #42A5F5, #1976D2);
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25;
+    -fx-border-radius: 25;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}
+
+.water-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #64B5F6, #1E88E5);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8, 0, 0, 3);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.water-button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #1565C0, #0D47A1);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);
+}
+
+/* Área de estatísticas */
+.stats-area {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);
+    -fx-margin: 0 20 10 20;
+}
+
+.stat-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666;
+}
+
+.stat-value {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1976D2;
+}
+
+/* Botões de ação */
+.action-buttons {
+    -fx-margin: 0 20 20 20;
+}
+
+.secondary-button {
+    -fx-background-color: white;
+    -fx-text-fill: #1976D2;
+    -fx-font-size: 12px;
+    -fx-background-radius: 20;
+    -fx-border-color: #1976D2;
+    -fx-border-radius: 20;
+    -fx-border-width: 2;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #E3F2FD;
+}
+
+.secondary-button:pressed {
+    -fx-background-color: #BBDEFB;
+}
+
+/* Animações */
+.water-button {
+    -fx-transition: all 0.2s ease;
+}
+
+/* Estilos para tela de configurações */
+.config-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #333;
+    -fx-font-weight: normal;
+}
+
+.config-unit {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666;
+}
+
+.config-checkbox {
+    -fx-font-size: 13px;
+    -fx-text-fill: #333;
+}
+
+.info-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: #666;
+    -fx-font-style: italic;
+}
+
+.warning-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: #F44336;
+    -fx-font-style: italic;
+}
+
+/* Botão de aviso */
+.warning-button {
+    -fx-background-color: linear-gradient(to bottom, #FF9800, #F57C00);
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}
+
+.warning-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #FFB74D, #FF8F00);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8, 0, 0, 3);
+}
+
+.warning-button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #E65100, #BF360C);
+}
+
+/* Botão de perigo */
+.danger-button {
+    -fx-background-color: linear-gradient(to bottom, #F44336, #D32F2F);
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}
+
+.danger-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #EF5350, #C62828);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8, 0, 0, 3);
+}
+
+.danger-button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #B71C1C, #8D0E0E);
+}
+
+/* Spinners customizados */
+.spinner {
+    -fx-background-color: white;
+    -fx-border-color: #BBDEFB;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.spinner .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #1976D2;
+    -fx-font-weight: bold;
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: #E3F2FD;
+    -fx-border-color: #BBDEFB;
+}
+
+.spinner .increment-arrow-button:hover,
+.spinner .decrement-arrow-button:hover {
+    -fx-background-color: #BBDEFB;
+}
+
+/* Separadores */
+.separator .line {
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 0.5px;
+}
+
+/* CheckBoxes customizados */
+.check-box {
+    -fx-text-fill: #333;
+}
+
+.check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #1976D2;
+    -fx-border-width: 2;
+    -fx-border-radius: 3;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #1976D2;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #E3F2FD;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 600px) {
+    .progress-text {
+        -fx-font-size: 20px;
+    }
+    
+    .water-button {
+        -fx-font-size: 12px;
+        -fx-pref-width: 80px;
+        -fx-pref-height: 40px;
+    }
+    
+    .stat-value {
+        -fx-font-size: 16px;
+    }
+}

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hydration.app.controller.MainController">
+   <children>
+      <!-- Header com data e informações -->
+      <VBox styleClass="header" spacing="10">
+         <padding>
+            <Insets top="20" bottom="20" left="20" right="20"/>
+         </padding>
+         <Label fx:id="dateLabel" styleClass="date-label" text="Terça-feira, 10 de Setembro de 2025"/>
+         <Label fx:id="greetingLabel" styleClass="greeting-label" text="Boa hidratação! 💧"/>
+      </VBox>
+
+      <!-- Área principal de progresso -->
+      <VBox styleClass="progress-area" spacing="15" alignment="CENTER">
+         <padding>
+            <Insets top="30" bottom="30" left="30" right="30"/>
+         </padding>
+         
+         <!-- Progresso em texto -->
+         <Label fx:id="progressLabel" styleClass="progress-text" text="1.200 ml / 2.000 ml"/>
+         
+         <!-- Barra de progresso -->
+         <VBox alignment="CENTER" spacing="10">
+            <ProgressBar fx:id="progressBar" prefWidth="300" prefHeight="20" styleClass="water-progress"/>
+            <Label fx:id="percentageLabel" styleClass="percentage-text" text="60%"/>
+         </VBox>
+         
+         <!-- Copo d'água visual (placeholder) -->
+         <VBox fx:id="waterGlass" styleClass="water-glass" prefHeight="150" prefWidth="80" alignment="BOTTOM_CENTER">
+            <VBox fx:id="waterLevel" styleClass="water-level" prefHeight="90"/>
+         </VBox>
+      </VBox>
+
+      <!-- Botões de adição rápida -->
+      <VBox styleClass="buttons-area" spacing="15">
+         <padding>
+            <Insets top="20" bottom="20" left="30" right="30"/>
+         </padding>
+         
+         <Label text="Adicionar água:" styleClass="section-title"/>
+         
+         <GridPane hgap="10" vgap="10" alignment="CENTER">
+            <columnConstraints>
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+            </columnConstraints>
+            <rowConstraints>
+               <RowConstraints vgrow="ALWAYS"/>
+            </rowConstraints>
+            
+            <Button fx:id="btn100" onAction="#add100ml" prefWidth="90" prefHeight="50" 
+                    styleClass="water-button" text="+100ml" GridPane.columnIndex="0"/>
+            <Button fx:id="btn200" onAction="#add200ml" prefWidth="90" prefHeight="50" 
+                    styleClass="water-button" text="+200ml" GridPane.columnIndex="1"/>
+            <Button fx:id="btn300" onAction="#add300ml" prefWidth="90" prefHeight="50" 
+                    styleClass="water-button" text="+300ml" GridPane.columnIndex="2"/>
+            <Button fx:id="btn500" onAction="#add500ml" prefWidth="90" prefHeight="50" 
+                    styleClass="water-button" text="+500ml" GridPane.columnIndex="3"/>
+         </GridPane>
+      </VBox>
+
+      <!-- Área de estatísticas -->
+      <HBox styleClass="stats-area" spacing="20" alignment="CENTER">
+         <padding>
+            <Insets top="15" bottom="15" left="30" right="30"/>
+         </padding>
+         
+         <VBox alignment="CENTER" spacing="5">
+            <Label text="Hoje" styleClass="stat-label"/>
+            <Label fx:id="todayStatsLabel" text="60%" styleClass="stat-value"/>
+         </VBox>
+         
+         <VBox alignment="CENTER" spacing="5">
+            <Label text="Esta Semana" styleClass="stat-label"/>
+            <Label fx:id="weekStatsLabel" text="5/7 dias" styleClass="stat-value"/>
+         </VBox>
+         
+         <VBox alignment="CENTER" spacing="5">
+            <Label text="Meta Diária" styleClass="stat-label"/>
+            <Label fx:id="goalLabel" text="2.000 ml" styleClass="stat-value"/>
+         </VBox>
+      </HBox>
+
+      <!-- Botões de ação -->
+      <HBox styleClass="action-buttons" spacing="15" alignment="CENTER">
+         <padding>
+            <Insets top="10" bottom="20" left="30" right="30"/>
+         </padding>
+         
+         <Button fx:id="historyButton" onAction="#showHistory" text="Histórico" 
+                 styleClass="secondary-button" prefWidth="100"/>
+         <Button fx:id="settingsButton" onAction="#showSettings" text="Configurações" 
+                 styleClass="secondary-button" prefWidth="120"/>
+      </HBox>
+   </children>
+</VBox>

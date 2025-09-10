@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hydration.app.controller.SettingsController">
+   <children>
+      <!-- Header -->
+      <VBox styleClass="header" spacing="10">
+         <padding>
+            <Insets top="20" bottom="20" left="20" right="20"/>
+         </padding>
+         <Label styleClass="date-label" text="Configurações"/>
+         <Label styleClass="greeting-label" text="Personalize sua experiência de hidratação ⚙️"/>
+      </VBox>
+
+      <!-- Meta Diária -->
+      <VBox spacing="15">
+         <padding>
+            <Insets top="20" bottom="10" left="20" right="20"/>
+         </padding>
+         
+         <Label text="Meta Diária de Hidratação:" styleClass="section-title"/>
+         
+         <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Meta atual:" styleClass="config-label"/>
+            <Spinner fx:id="goalSpinner" prefWidth="120" min="500" max="5000" amountToStepBy="100" editable="true"/>
+            <Label text="ml" styleClass="config-unit"/>
+         </HBox>
+         
+         <Label fx:id="goalInfoLabel" text="Recomendação: 2000ml - 2500ml por dia" styleClass="info-text"/>
+      </VBox>
+
+      <Separator/>
+
+      <!-- Botões Personalizáveis -->
+      <VBox spacing="15">
+         <padding>
+            <Insets top="20" bottom="10" left="20" right="20"/>
+         </padding>
+         
+         <Label text="Valores dos Botões de Atalho:" styleClass="section-title"/>
+         
+         <GridPane hgap="15" vgap="10">
+            <columnConstraints>
+               <ColumnConstraints hgrow="ALWAYS"/>
+               <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            
+            <HBox spacing="5" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="0">
+               <Label text="Botão 1:" styleClass="config-label"/>
+               <Spinner fx:id="button1Spinner" prefWidth="80" min="50" max="1000" amountToStepBy="25" editable="true"/>
+               <Label text="ml" styleClass="config-unit"/>
+            </HBox>
+            
+            <HBox spacing="5" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="0">
+               <Label text="Botão 2:" styleClass="config-label"/>
+               <Spinner fx:id="button2Spinner" prefWidth="80" min="50" max="1000" amountToStepBy="25" editable="true"/>
+               <Label text="ml" styleClass="config-unit"/>
+            </HBox>
+            
+            <HBox spacing="5" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="1">
+               <Label text="Botão 3:" styleClass="config-label"/>
+               <Spinner fx:id="button3Spinner" prefWidth="80" min="50" max="1000" amountToStepBy="25" editable="true"/>
+               <Label text="ml" styleClass="config-unit"/>
+            </HBox>
+            
+            <HBox spacing="5" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="1">
+               <Label text="Botão 4:" styleClass="config-label"/>
+               <Spinner fx:id="button4Spinner" prefWidth="80" min="50" max="1000" amountToStepBy="25" editable="true"/>
+               <Label text="ml" styleClass="config-unit"/>
+            </HBox>
+         </GridPane>
+      </VBox>
+
+      <Separator/>
+
+      <!-- Notificações -->
+      <VBox spacing="15">
+         <padding>
+            <Insets top="20" bottom="10" left="20" right="20"/>
+         </padding>
+         
+         <Label text="Preferências:" styleClass="section-title"/>
+         
+         <CheckBox fx:id="soundCheckBox" text="Sons habilitados" styleClass="config-checkbox"/>
+         <CheckBox fx:id="notificationsCheckBox" text="Notificações habilitadas" styleClass="config-checkbox"/>
+      </VBox>
+
+      <Separator/>
+
+      <!-- Reset de Dados -->
+      <VBox spacing="15">
+         <padding>
+            <Insets top="20" bottom="10" left="20" right="20"/>
+         </padding>
+         
+         <Label text="Gerenciar Dados:" styleClass="section-title"/>
+         
+         <HBox spacing="10">
+            <Button fx:id="resetTodayButton" onAction="#resetTodayProgress" text="Resetar Hoje" 
+                    styleClass="warning-button" prefWidth="120"/>
+            <Label text="Zerar progresso do dia atual" styleClass="info-text"/>
+         </HBox>
+         
+         <HBox spacing="10">
+            <Button fx:id="resetAllButton" onAction="#resetAllData" text="Resetar Tudo" 
+                    styleClass="danger-button" prefWidth="120"/>
+            <Label text="Apagar todo o histórico (irreversível)" styleClass="warning-text"/>
+         </HBox>
+      </VBox>
+
+      <!-- Informações do Sistema -->
+      <VBox spacing="10">
+         <padding>
+            <Insets top="20" bottom="10" left="20" right="20"/>
+         </padding>
+         
+         <Label text="Informações:" styleClass="section-title"/>
+         <Label fx:id="dataPathLabel" text="Dados salvos em: ..." styleClass="info-text"/>
+         <Label fx:id="nextResetLabel" text="Próximo reset: ..." styleClass="info-text"/>
+      </VBox>
+
+      <!-- Botões de Ação -->
+      <HBox spacing="15" alignment="CENTER">
+         <padding>
+            <Insets top="20" bottom="20" left="20" right="20"/>
+         </padding>
+         
+         <Button fx:id="saveButton" onAction="#saveSettings" text="Salvar" 
+                 styleClass="water-button" prefWidth="100"/>
+         <Button fx:id="cancelButton" onAction="#closeWindow" text="Cancelar" 
+                 styleClass="secondary-button" prefWidth="100"/>
+         <Button fx:id="applyButton" onAction="#applySettings" text="Aplicar" 
+                 styleClass="secondary-button" prefWidth="100"/>
+      </HBox>
+   </children>
+</VBox>
